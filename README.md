@@ -30,7 +30,7 @@ Use JDK 17 and Android SDK platform 35. Set `ANDROID_HOME` to your Android SDK d
 
 Install `app/build/outputs/apk/debug/app-debug.apk`, then select Yosemite under Android Settings > Apps > Default apps > Home app. A debug build from a different computer will have a different signing key and cannot update an existing installation without uninstalling it first.
 
-The home screen shown above uses a separately configured KWGT widget. Yosemite does not include that widget or its font.
+The home screen shown above uses a separately configured KWGT widget. Yosemite does not include the widget in its APK. A [shareable version of the clock](extras/kwgt/README.md) is available as a separate KWGT preset with an openly licensed font.
 
 ## Credits and license
 
