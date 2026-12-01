@@ -1,6 +1,6 @@
 # Yosemite
 
-Yosemite is a free, minimal Android home screen forked from [Victoria Launcher](https://github.com/adelmonte/victoria-launcher). It keeps Victoria's list-based navigation and adds one layout fix: the app list now follows the same side padding setting as the home screen. This is an independent, modified build and is not an official Victoria Launcher release.
+Yosemite is a free, minimal Android home screen forked from [Victoria Launcher](https://github.com/adelmonte/victoria-launcher). It keeps Victoria's list-based navigation, aligns app list padding with the home screen, and improves Arcticons icon rendering. This is an independent, modified build and is not an official Victoria Launcher release.
 
 ## Screenshots from my phone
 
@@ -17,6 +17,10 @@ The screenshots show my personal wallpaper, icon pack, and KWGT widget. Those it
 ## What changed
 
 Victoria Launcher 0.98.0 uses a fixed left inset for app list rows. On my phone, the home screen side padding is 52 dp, so app list icons and labels moved left when I opened the full list. Yosemite passes the home screen's side padding setting into the app list and applies it to app and folder rows, section headings, the settings row, and web search. The icon and label positions now stay aligned between the two views.
+
+With Arcticons selected, Yosemite renders its line icons slightly thicker for better visibility. If an app changes its launcher activity name, Yosemite can still use the pack icon when all entries for that app point to one drawing. This restores the Quick Share icon on my phone. Other apps with no icon in the pack still need a custom icon or a new Arcticons contribution.
+
+![Quick Share icon in the app list](docs/screenshots/quick-share.png)
 
 The Android app is named Yosemite and has a Y icon. Its package ID remains `dev.victorialauncher.padded` so the version already installed on my phone can update without losing its settings and KWGT widget. It can coexist with the original Victoria Launcher.
 

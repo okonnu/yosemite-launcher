@@ -48,6 +48,7 @@ import kotlinx.coroutines.withContext
 
 /** Per-app icon overrides are stored either as a gallery `content://` URI or as `pack:<pkg>:<drawable>`. */
 const val ICON_PACK_OVERRIDE_PREFIX = "pack:"
+private const val ARCTICONS_PACKAGE = "com.donnnno.arcticons"
 
 fun encodePackOverride(packPackage: String, drawableName: String) =
     "$ICON_PACK_OVERRIDE_PREFIX$packPackage:$drawableName"
@@ -152,7 +153,10 @@ suspend fun warmIconCache(
         if (IconCache.get(key) != null) return
         runCatching {
             val drawable = resolveDrawable(context, victoriaApp, app, iconPack, override)
-            val bitmap = renderIcon(drawable, px, own.shape, own.themed, own.background, own.foreground)
+            val rendered = renderIcon(drawable, px, own.shape, own.themed, own.background, own.foreground)
+            val bitmap = if (usesArcticons(victoriaApp, app, iconPack, override)) {
+                thickenLineIcon(rendered)
+            } else rendered
             IconCache.put(key, bitmap.asImageBitmap())
         }
     }
@@ -250,7 +254,10 @@ fun AppIcon(app: AppInfo, sizeDp: Int, modifier: Modifier = Modifier) {
     val bitmap: ImageBitmap? = remember(cacheKey) {
         IconCache.get(cacheKey) ?: runCatching {
             val drawable = resolveDrawable(context, victoriaApp, app, iconPackPackage, overrideValue)
-            renderIcon(drawable, px, style.shape, style.themed, style.background, style.foreground)
+            val rendered = renderIcon(drawable, px, style.shape, style.themed, style.background, style.foreground)
+            (if (usesArcticons(victoriaApp, app, iconPackPackage, overrideValue)) {
+                thickenLineIcon(rendered)
+            } else rendered)
                 .asImageBitmap()
                 .also { IconCache.put(cacheKey, it) }
         }.getOrNull()
@@ -394,3 +401,14 @@ internal fun resolveDrawable(
                 victoriaApp.appRepository.loadIcon(app)
             }
         }
+
+private fun usesArcticons(
+    victoriaApp: VictoriaApp,
+    app: AppInfo,
+    iconPackPackage: String?,
+    overrideValue: String?,
+): Boolean = when {
+    overrideValue != null -> overrideValue.startsWith("$ICON_PACK_OVERRIDE_PREFIX$ARCTICONS_PACKAGE:")
+    app.kind != EntryKind.APP || iconPackPackage != ARCTICONS_PACKAGE -> false
+    else -> victoriaApp.iconPackRepository.hasIcon(iconPackPackage, app.componentName)
+}

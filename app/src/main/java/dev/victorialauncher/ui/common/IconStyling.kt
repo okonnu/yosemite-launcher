@@ -80,6 +80,30 @@ fun renderIcon(
     return cropped.maskedTo(path)
 }
 
+/** Adds one screen pixel to each side of a white line icon without scaling its artwork. */
+internal fun thickenLineIcon(bitmap: Bitmap): Bitmap {
+    val width = bitmap.width
+    val height = bitmap.height
+    val source = IntArray(width * height)
+    val output = IntArray(source.size)
+    bitmap.getPixels(source, 0, width, 0, 0, width, height)
+    for (y in 0 until height) {
+        for (x in 0 until width) {
+            val at = y * width + x
+            var strongest = source[at]
+            if (x > 0 && source[at - 1].ushr(24) > strongest.ushr(24)) strongest = source[at - 1]
+            if (x + 1 < width && source[at + 1].ushr(24) > strongest.ushr(24)) strongest = source[at + 1]
+            if (y > 0 && source[at - width].ushr(24) > strongest.ushr(24)) strongest = source[at - width]
+            if (y + 1 < height && source[at + width].ushr(24) > strongest.ushr(24)) strongest = source[at + width]
+            output[at] = strongest
+        }
+    }
+    return Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888).also {
+        it.setPixels(output, 0, width, 0, 0, width, height)
+        bitmap.recycle()
+    }
+}
+
 private fun Drawable.toSquareBitmap(px: Int): Bitmap {
     val bitmap = Bitmap.createBitmap(px, px, Bitmap.Config.ARGB_8888)
     setBounds(0, 0, px, px)

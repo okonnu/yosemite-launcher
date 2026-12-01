@@ -29,8 +29,8 @@ android {
         applicationId = "dev.victorialauncher.padded"
         minSdk = 26
         targetSdk = 35
-        versionCode = 161
-        versionName = "0.98.0-yosemite.1"
+        versionCode = 162
+        versionName = "0.98.0-yosemite.2"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

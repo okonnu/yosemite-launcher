@@ -47,6 +47,7 @@ class IconPackRepository(private val context: Context) {
     private class PackCache(
         val packPackage: String,
         val map: Map<String, String>,
+        val packageFallbacks: Map<String, String>,
         val resources: Resources?,
     )
 
@@ -81,7 +82,21 @@ class IconPackRepository(private val context: Context) {
         } catch (e: Exception) {
             // Malformed or unreadable icon pack; fall back to default icons for everything.
         }
-        return PackCache(packPackage, map, res).also { cache = it }
+        // Activity names change across app updates. Reuse an icon for a package when all
+        // its listed activities point at the same drawable; never guess if they differ.
+        val packageFallbacks = mutableMapOf<String, String>()
+        val ambiguousPackages = mutableSetOf<String>()
+        for ((component, drawable) in map) {
+            val pkg = component.substringBefore('/')
+            if (pkg == component || pkg in ambiguousPackages) continue
+            val previous = packageFallbacks[pkg]
+            if (previous == null) packageFallbacks[pkg] = drawable
+            else if (previous != drawable) {
+                packageFallbacks.remove(pkg)
+                ambiguousPackages += pkg
+            }
+        }
+        return PackCache(packPackage, map, packageFallbacks, res).also { cache = it }
     }
 
     /**
@@ -136,7 +151,7 @@ class IconPackRepository(private val context: Context) {
         if (packPackage.isNullOrEmpty()) return fallback()
         return try {
             val pack = load(packPackage)
-            val drawableName = pack.map[componentName.flattenToString()] ?: return fallback()
+            val drawableName = iconName(pack, componentName) ?: return fallback()
             val res = pack.resources ?: return fallback()
             val resId = res.getIdentifier(drawableName, "drawable", packPackage)
             if (resId == 0) return fallback()
@@ -145,4 +160,19 @@ class IconPackRepository(private val context: Context) {
             fallback()
         }
     }
+
+    fun hasIcon(packPackage: String?, componentName: ComponentName): Boolean {
+        if (packPackage.isNullOrEmpty()) return false
+        return try {
+            val pack = load(packPackage)
+            val name = iconName(pack, componentName) ?: return false
+            (pack.resources?.getIdentifier(name, "drawable", packPackage) ?: 0) != 0
+        } catch (e: Exception) {
+            false
+        }
+    }
+
+    private fun iconName(pack: PackCache, componentName: ComponentName): String? =
+        pack.map[componentName.flattenToString()]
+            ?: pack.packageFallbacks[componentName.packageName]
 }
