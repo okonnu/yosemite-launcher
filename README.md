@@ -1,83 +1,39 @@
-# Victoria Launcher
+# Yosemite
 
-An open source alternative to [Niagara Launcher](https://niagaralauncher.app) — a
-minimal, list-based Android home screen.
+Yosemite is a free, minimal Android home screen forked from [Victoria Launcher](https://github.com/adelmonte/victoria-launcher). It keeps Victoria's list-based navigation and adds one layout fix: the app list now follows the same side padding setting as the home screen. This is an independent, modified build and is not an official Victoria Launcher release.
 
-![Victoria Launcher](docs/banner2.png)
+## Screenshots from my phone
 
-## Install
+### Home screen
 
-[<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" alt="Get it on F-Droid" height="70">](https://f-droid.org/packages/dev.victorialauncher/)
+![Yosemite home screen with KWGT clock](docs/screenshots/home.png)
 
-Or grab the APK from [Releases](../../releases). Both carry the same signature,
-so you can move between them without uninstalling.
+### App list
 
-Once it is installed, pick Victoria Launcher under
-**Settings → Apps → Default apps → Home app**.
+![Yosemite app list with matching left padding](docs/screenshots/app-list.png)
 
-Requires Android 8.0 (API 26) or newer.
+The screenshots show my personal wallpaper, icon pack, and KWGT widget. Those items are not bundled with the launcher.
 
-## Getting started
+## What changed
 
-The home screen starts almost empty on purpose — everything on it is put there by
-you.
+Victoria Launcher 0.98.0 uses a fixed left inset for app list rows. On my phone, the home screen side padding is 52 dp, so app list icons and labels moved left when I opened the full list. Yosemite passes the home screen's side padding setting into the app list and applies it to app and folder rows, section headings, the settings row, and web search. The icon and label positions now stay aligned between the two views.
 
-- **Long-press the wallpaper** for the menu: favorites, widgets, edit layout,
-  settings.
-- **Swipe in from either edge** for the A-Z list, then slide along the letters to
-  jump to one. Tap the edge and let go to just open it.
-- **Long-press any app**, on either screen, to rename it, change its icon, hide
-  it, or file it in a folder.
-- **Edit layout** gives you drag handles for the order and steppers for every
-  gap, height and margin.
+The Android app is named Yosemite and has a Y icon. Its package ID remains `dev.victorialauncher.padded` so the version already installed on my phone can update without losing its settings and KWGT widget. It can coexist with the original Victoria Launcher.
 
-Everything else lives in Settings, which has a search box over the whole of it.
+## Build and install
 
-Two things are worth knowing before you go looking. Double-tapping the A-Z strip
-to lock the screen needs an accessibility service, and if that toggle is greyed
-out you have to allow restricted settings from App info first — Android blocks it
-for anything installed outside a store. And **Export settings** is how you keep
-your setup: Android's own backup deliberately skips this app, because the file
-names every app you have arranged and a backup that runs without the app cannot
-leave a private space out of it.
-
-Work profiles are picked up automatically. A private space needs Android 15 or
-later and Victoria set as your default home app.
-
-## Changelog
-
-Per-release notes live in
-[fastlane/metadata/android/en-US/changelogs](fastlane/metadata/android/en-US/changelogs),
-and are shown on each [GitHub release](../../releases) and on the app's F-Droid
-page.
-
-## Reporting something
-
-One thing per issue. A ticket with nine requests in it gets one reply covering nine
-things, and the eight you did not care about bury the one you did.
-
-For a bug, say what you did, what you expected, and what happened — and which version, on
-which phone. Most of what looks broken turns out to depend on a setting, so say if you
-have changed any. A screenshot or a recording is worth more than any description of how
-something looks or moves.
-
-For a request, say what you are trying to do and not only the feature you have in mind.
-There is often already a way, and where there is not, knowing the goal tends to change the
-shape of the answer.
-
-## Build
-
-You need JDK 17 and an Android SDK with platform 35.
+Use JDK 17 and Android SDK platform 35. Set `ANDROID_HOME` to your Android SDK directory, then run:
 
 ```sh
-./gradlew assembleDebug
+./gradlew :app:assembleDebug
 ```
 
-Translations are very welcome — see [TRANSLATING.md](docs/TRANSLATING.md).
+Install `app/build/outputs/apk/debug/app-debug.apk`, then select Yosemite under Android Settings > Apps > Default apps > Home app. A debug build from a different computer will have a different signing key and cannot update an existing installation without uninstalling it first.
 
-See [CONTRIBUTING.md](docs/CONTRIBUTING.md) for the full build and contribution
-notes, and [ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the code fits together.
+The home screen shown above uses a separately configured KWGT widget. Yosemite does not include that widget or its font.
 
-## License
+## Credits and license
 
-[GPL-3.0-or-later](LICENSE)
+Yosemite is based on Victoria Launcher by [adelmonte](https://github.com/adelmonte/victoria-launcher), starting from version 0.98.0. The upstream Git history and source notices are preserved. Changes for this fork were made on December 1, 2026.
+
+This project remains licensed under [GPL-3.0-or-later](LICENSE).

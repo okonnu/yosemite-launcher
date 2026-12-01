@@ -941,6 +941,7 @@ fun HomeRoute(
                 scrub = scrub,
                 iconSizeDp = settings.iconSizeDp,
                 labelSizeSp = settings.labelSizeSp,
+                sidePaddingDp = settings.sidePaddingDp,
                 band = band,
                 viewportHeightPx = viewportHeightPx,
                 visible = appListVisible,

@@ -1,6 +1,6 @@
 <resources>
-    <string name="app_name">Victoria Launcher</string>
-    <string name="accessibility_description">Umožňuje gesto potiahnutia nadol otvoriť oznamovaciu plochu. Victoria Launcher nečíta ani nereaguje na obsah obrazovky.</string>
+    <string name="app_name">Yosemite</string>
+    <string name="accessibility_description">Umožňuje gesto potiahnutia nadol otvoriť oznamovaciu plochu. Yosemite nečíta ani nereaguje na obsah obrazovky.</string>
 
     <!-- Shared actions -->
     <string name="action_back">Späť</string>
@@ -15,7 +15,7 @@
     <string name="action_edit_icon_and_name">Upraviť ikonu a názov</string>
     <string name="action_move_to_folder">Presunúť do priečinka...</string>
     <string name="action_change_icon">Zmeniť ikonu...</string>
-    <string name="action_open_settings">Nastavenia Victoria Launcher</string>
+    <string name="action_open_settings">Nastavenia Yosemite</string>
     <string name="action_remove_shortcut">Odstrániť skratku</string>
 
     <!-- Home screen -->
@@ -64,8 +64,8 @@
     <string name="applist_search">Hľadať aplikácie</string>
 
     <!-- Toasts -->
-    <string name="toast_enable_accessibility_shade">Povoľte Victoria Launcher v nastaveniach → prístupnosti na otvorenie upozornení</string>
-    <string name="toast_enable_accessibility_lock">Povoľte Victoria Launcher v nastaveniach → prístupnosti na zamknutie obrazovky</string>
+    <string name="toast_enable_accessibility_shade">Povoľte Yosemite v nastaveniach → prístupnosti na otvorenie upozornení</string>
+    <string name="toast_enable_accessibility_lock">Povoľte Yosemite v nastaveniach → prístupnosti na zamknutie obrazovky</string>
 
     <!-- Settings -->
     <string name="settings_title">Nastavenia Victoria</string>
@@ -150,7 +150,7 @@
     <string name="settings_ripple_reset">Obnoviť zvlnenie na predvolené hodnoty</string>
     <string name="settings_double_tap_lock">Dvojité ťuknutie na uzamknutie obrazovky</string>
     <string name="settings_double_tap_lock_detail">Dvakrát ťuknite na pásik A-Z</string>
-    <string name="settings_lock_needs_accessibility">Je potrebné povoliť Victoria Launcher v sekcii Prístupnosť. Ak je tento prepínač sivý, najskôr otvorte informácie o aplikácii a povoliť obmedzené nastavenia z ⋮ menu.</string>
+    <string name="settings_lock_needs_accessibility">Je potrebné povoliť Yosemite v sekcii Prístupnosť. Ak je tento prepínač sivý, najskôr otvorte informácie o aplikácii a povoliť obmedzené nastavenia z ⋮ menu.</string>
     <string name="settings_az_visibility">Zobraziť A-Z na domovskej obrazovke</string>
     <string name="settings_az_clear_widgets">Písmená mimo miniaplikácií</string>
     <string name="settings_az_clear_widgets_detail">Automatický rozsah pásu A-Z zostane medzi miniaplikáciami nad a pod obľúbenými</string>
@@ -195,7 +195,7 @@
     <string name="settings_icon_side">Strana ikon</string>
     <string name="settings_shade_gesture">Potiahnite nadol pre upozornenia</string>
     <string name="settings_shade_ready">Pripravené — potiahnite nadol na domovskej obrazovke</string>
-    <string name="settings_shade_not_ready">Na domovskej obrazovke potiahnite nadol. Ak sa nič nestane, zapnite Victoria Launcher v sekcii Prístupnosť — a ak je tento prepínač sivý, najskôr povolte obmedzené nastavenia z App Info.</string>
+    <string name="settings_shade_not_ready">Na domovskej obrazovke potiahnite nadol. Ak sa nič nestane, zapnite Yosemite v sekcii Prístupnosť — a ak je tento prepínač sivý, najskôr povolte obmedzené nastavenia z App Info.</string>
     <string name="settings_enable">Povoliť</string>
     <string name="settings_app_info">Informácie o aplikácii</string>
     <string name="settings_now_playing_show">Zobraziť widget Teraz hrá</string>
@@ -229,7 +229,7 @@
     <string name="settings_text_shadow">Tieň za textom</string>
     <string name="settings_text_shadow_detail">Pomáha názvom aplikácií vyniknúť na rušnej tapete. Aplikuje sa iba za svetlý text, kde pridáva kontrast namiesto jeho rozmazania</string>
     <string name="settings_default_launcher">Predvolený spúšťač</string>
-    <string name="settings_default_launcher_yes">Victoria Launcher</string>
+    <string name="settings_default_launcher_yes">Yosemite</string>
     <string name="settings_default_launcher_no">Nenastavené — klepnite na výber</string>
     <string name="settings_frequent_excluded">Uchovávané mimo najčastejšie používaných</string>
     <string name="settings_frequent_excluded_none">Žiadne aplikácie neboli vylúčené</string>

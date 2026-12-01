@@ -1,6 +1,6 @@
 <resources>
-    <string name="app_name">Victoria Launcher</string>
-    <string name="accessibility_description">Gör så att svep-ner-gesten öppnar aviseringsfältet. Victoria Launcher varken läser av eller agerar på skärminnehållet.</string>
+    <string name="app_name">Yosemite</string>
+    <string name="accessibility_description">Gör så att svep-ner-gesten öppnar aviseringsfältet. Yosemite varken läser av eller agerar på skärminnehållet.</string>
 
     <!-- Shared actions -->
     <string name="action_back">Tillbaka</string>
@@ -15,7 +15,7 @@
     <string name="action_edit_icon_and_name">Redigera ikon &amp; namn</string>
     <string name="action_move_to_folder">Flytta till mapp …</string>
     <string name="action_change_icon">Byt ikon …</string>
-    <string name="action_open_settings">Victoria Launcher-inställningar</string>
+    <string name="action_open_settings">Yosemite-inställningar</string>
     <string name="action_remove_shortcut">Ta bort genväg</string>
 
     <!-- Home screen -->
@@ -64,8 +64,8 @@
     <string name="applist_search">Sök efter appar</string>
 
     <!-- Toasts -->
-    <string name="toast_enable_accessibility_shade">Aktivera Victoria Launcher under Inställningar → Tillgänglighet för att öppna aviseringar</string>
-    <string name="toast_enable_accessibility_lock">Aktivera Victoria Launcher under Inställningar → Tillgänglighet för att låsa skärmen</string>
+    <string name="toast_enable_accessibility_shade">Aktivera Yosemite under Inställningar → Tillgänglighet för att öppna aviseringar</string>
+    <string name="toast_enable_accessibility_lock">Aktivera Yosemite under Inställningar → Tillgänglighet för att låsa skärmen</string>
 
     <!-- Settings -->
     <string name="settings_title">Victoria-inställningar</string>
@@ -149,7 +149,7 @@
     <string name="settings_ripple_reset">Återställ vågen till standardvärdena</string>
     <string name="settings_double_tap_lock">Dubbeltryck för att låsa skärmen</string>
     <string name="settings_double_tap_lock_detail">Tryck två gånger på A-Z-remsan</string>
-    <string name="settings_lock_needs_accessibility">Victoria Launcher måste vara aktiverad under Tillgänglighet. Om den brytaren är gråmarkerad, öppna Appinfo och tillåt blockerade inställningar från ⋮-menyn först.</string>
+    <string name="settings_lock_needs_accessibility">Yosemite måste vara aktiverad under Tillgänglighet. Om den brytaren är gråmarkerad, öppna Appinfo och tillåt blockerade inställningar från ⋮-menyn först.</string>
     <string name="settings_az_visibility">Visa A-Z på startskärmen</string>
     <string name="settings_az_clear_widgets">Håll bokstäverna borta från widgetar</string>
     <string name="settings_az_clear_widgets_detail">A-Ö-listens automatiska område håller sig mellan widgetarna ovanför och under favoriterna</string>
@@ -194,7 +194,7 @@
     <string name="settings_icon_side">Ikonsida</string>
     <string name="settings_shade_gesture">Svep nedåt för aviseringar</string>
     <string name="settings_shade_ready">Redo — dra nedåt på startskärmen</string>
-    <string name="settings_shade_not_ready">Dra nedåt på startskärmen. Om ingenting händer, aktivera Victoria Launcher under Tillgänglighet — och om den brytaren är gråmarkerad, tillåt blockerade inställningar från Appinfo först.</string>
+    <string name="settings_shade_not_ready">Dra nedåt på startskärmen. Om ingenting händer, aktivera Yosemite under Tillgänglighet — och om den brytaren är gråmarkerad, tillåt blockerade inställningar från Appinfo först.</string>
     <string name="settings_enable">Aktivera</string>
     <string name="settings_app_info">Appinfo</string>
     <string name="settings_now_playing_show">Visa Nu spelas-widget</string>
@@ -228,7 +228,7 @@
     <string name="settings_text_shadow">Skugga bakom text</string>
     <string name="settings_text_shadow_detail">Hjälper appnamn att sticka ut mot en livlig bakgrund. Tillämpas endast bakom ljus text, där den ökar kontrasten snarare än att göra texten otydlig</string>
     <string name="settings_default_launcher">Förvald startskärmsapp</string>
-    <string name="settings_default_launcher_yes">Victoria Launcher</string>
+    <string name="settings_default_launcher_yes">Yosemite</string>
     <string name="settings_default_launcher_no">Ej angiven — tryck för att välja</string>
     <string name="settings_frequent_excluded">Exkluderas från Mest använda</string>
     <string name="settings_frequent_excluded_none">Inga appar exkluderade</string>

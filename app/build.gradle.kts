@@ -26,12 +26,11 @@ android {
     }
 
     defaultConfig {
-        applicationId = "dev.victorialauncher"
+        applicationId = "dev.victorialauncher.padded"
         minSdk = 26
         targetSdk = 35
-        versionCode = 160
-        versionName = "0.98.0"
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        versionCode = 161
+        versionName = "0.98.0-yosemite.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

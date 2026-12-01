@@ -1,6 +1,6 @@
 <resources>
-    <string name="app_name">Victoria Launcher</string>
-    <string name="accessibility_description">Позволяет открывать панель уведомлений жестом смахивания вниз. Victoria Launcher не умеет читать содержимое экрана.</string>
+    <string name="app_name">Yosemite</string>
+    <string name="accessibility_description">Позволяет открывать панель уведомлений жестом смахивания вниз. Yosemite не умеет читать содержимое экрана.</string>
 
     <!-- Общие действия -->
     <string name="action_back">Назад</string>
@@ -64,8 +64,8 @@
     <string name="applist_search">Поиск</string>
 
     <!-- Toasts -->
-    <string name="toast_enable_accessibility_shade">Включите Victoria Launcher в Настройках → Специальные возможности для открытия уведомлений</string>
-    <string name="toast_enable_accessibility_lock">Включите Victoria Launcher в Настройках → Специальные возможности для блокировки экрана</string>
+    <string name="toast_enable_accessibility_shade">Включите Yosemite в Настройках → Специальные возможности для открытия уведомлений</string>
+    <string name="toast_enable_accessibility_lock">Включите Yosemite в Настройках → Специальные возможности для блокировки экрана</string>
 
     <!-- Настройки -->
     <string name="settings_title">Настройки Victoria</string>
@@ -126,7 +126,7 @@
     <string name="settings_icon_side">Расположение иконок</string>
     <string name="settings_shade_gesture">Отображение уведомлений при свайпе вниз</string>
     <string name="settings_shade_ready">Готово — потяните вниз на главном экране.</string>
-    <string name="settings_shade_not_ready">Потяните вниз на главном экране. Если ничего не происходит, Включите Victoria Launcher в специальных возможностях. Если и эта опция недоступна, то для начала разрешите доступ к настройкам в меню информации о приложении.</string>
+    <string name="settings_shade_not_ready">Потяните вниз на главном экране. Если ничего не происходит, Включите Yosemite в специальных возможностях. Если и эта опция недоступна, то для начала разрешите доступ к настройкам в меню информации о приложении.</string>
     <string name="settings_enable">Включить</string>
     <string name="settings_app_info">Информация о приложении</string>
     <string name="settings_now_playing_show">Отобразить виджет &quot;Сейчас играет&quot;</string>
@@ -161,7 +161,7 @@
     <string name="settings_allow_rotation_detail">На телефонах отключено: доступная ширина составляет лишь около трети высоты, необходимой для такой компоновки. На планшетах включено по умолчанию.</string>
     <string name="settings_section_backup">Резервное копирование</string>
     <string name="settings_crash_copy">Скопировать последнюю ошибку</string>
-    <string name="settings_crash_detail">Работа программы Victoria Launcher Завершилась с ошибкой. Скопируйте сведения об ошибке, чтобы включить их в отчет об ошибке.</string>
+    <string name="settings_crash_detail">Работа программы Yosemite Завершилась с ошибкой. Скопируйте сведения об ошибке, чтобы включить их в отчет об ошибке.</string>
     <string name="settings_crash_copied">Сведения об ошибке сохранёны в буфере обмена</string>
     <string name="settings_export">Экспортировать настройк</string>
     <string name="settings_export_detail">Сохранить избранное, папки, компоновку и прочее в один файл</string>
@@ -342,7 +342,7 @@
     <string name="settings_text_shadow">Тень за текстом</string>
     <string name="settings_text_shadow_detail">Помогает названиям выделяться на пёстрых обоях. Применяется только к светлому тексту, где добавляет контраст, а не муть</string>
     <string name="settings_default_launcher">Лаунчер по умолчанию</string>
-    <string name="settings_default_launcher_yes">Victoria Launcher</string>
+    <string name="settings_default_launcher_yes">Yosemite</string>
     <string name="settings_default_launcher_no">Не выбран — нажмите, чтобы выбрать</string>
     <string name="settings_frequent_excluded">Исключены из часто используемых</string>
     <string name="settings_frequent_excluded_none">Нет исключённых приложений</string>

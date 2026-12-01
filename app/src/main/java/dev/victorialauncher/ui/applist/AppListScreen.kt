@@ -230,6 +230,7 @@ fun AppListScreen(
     scrub: ScrubState,
     iconSizeDp: Int,
     labelSizeSp: Int,
+    sidePaddingDp: Int,
     band: ScrubBand,
     viewportHeightPx: Int,
     visible: Boolean,
@@ -1310,7 +1311,7 @@ fun AppListScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clickable { onWebSearch(term) }
-                            .padding(horizontal = 24.dp, vertical = 16.dp),
+                            .padding(horizontal = sidePaddingDp.dp, vertical = 16.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Icon(
@@ -1351,7 +1352,7 @@ fun AppListScreen(
                     },
                 ) {
                 when (row) {
-                    is AppListRow.Header -> SectionHeader(row.text, labelSizeSp, contentColor, alignment)
+                    is AppListRow.Header -> SectionHeader(row.text, labelSizeSp, contentColor, alignment, sidePaddingDp)
                     is AppListRow.FolderRow -> FolderListRow(
                         row = row,
                         contentColor = contentColor,
@@ -1359,6 +1360,7 @@ fun AppListScreen(
                         iconSide = iconSide,
                         iconSizeDp = iconSizeDp,
                         labelSizeSp = labelSizeSp,
+                        sidePaddingDp = sidePaddingDp,
                         onHome = favoriteKeys.contains(folderToken(row.folder.id)),
                         menuExpanded = menuForKey == rowKey(row),
                         menuOffset = menuOffset,
@@ -1386,6 +1388,7 @@ fun AppListScreen(
                         label = displayName(row.app),
                         iconSizeDp = iconSizeDp,
                         labelSizeSp = labelSizeSp,
+                        sidePaddingDp = sidePaddingDp,
                         isFavorite = favoriteKeys.contains(row.app.key),
                         hovered = { scrub.hoverKey == row.app.key },
                         menuExpanded = menuForKey == rowKey(row),
@@ -1422,7 +1425,7 @@ fun AppListScreen(
                         .graphicsLayer { alpha = othersAlpha }
                         .clickable(onClick = onOpenSettings)
                         .heightIn(min = MIN_ROW_HEIGHT)
-                        .padding(horizontal = 28.dp, vertical = 14.dp),
+                        .padding(horizontal = sidePaddingDp.dp, vertical = 14.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = when (alignment) {
                         HomeAlignment.LEFT -> Arrangement.Start
@@ -1557,9 +1560,9 @@ fun AppListScreen(
 }
 
 @Composable
-private fun SectionHeader(text: String, labelSizeSp: Int, contentColor: Color, alignment: HomeAlignment) {
+private fun SectionHeader(text: String, labelSizeSp: Int, contentColor: Color, alignment: HomeAlignment, sidePaddingDp: Int) {
     Box(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 28.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = sidePaddingDp.dp),
         contentAlignment = when (alignment) {
             HomeAlignment.LEFT -> Alignment.CenterStart
             HomeAlignment.CENTER -> Alignment.Center
@@ -1589,6 +1592,7 @@ private fun AppRow(
     label: String,
     iconSizeDp: Int,
     labelSizeSp: Int,
+    sidePaddingDp: Int,
     isFavorite: Boolean,
     /** The finger of an edge gesture is resting on this row. */
     hovered: () -> Boolean,
@@ -1620,12 +1624,12 @@ private fun AppRow(
             modifier = Modifier
                 .fillMaxWidth()
                 // Ahead of the inset, so the long-press menu is still placed against the
-                // whole row rather than 20dp to the left of the finger.
+                // whole row rather than offset by the configurable side inset.
                 .recordTouchPosition(touchPosition)
                 .swipeForShortcuts(shortcutSwipe, app.kind == EntryKind.APP) {
                     shortcutMenu = true
                 }
-                .padding(horizontal = 20.dp)
+                .padding(horizontal = (sidePaddingDp - 8).coerceAtLeast(0).dp)
                 .background(
                     color = if (pressed) contentColor.copy(alpha = 0.15f) else Color.Transparent,
                     shape = RoundedCornerShape(18.dp),
@@ -1825,6 +1829,7 @@ private fun FolderListRow(
     iconSide: IconSide,
     iconSizeDp: Int,
     labelSizeSp: Int,
+    sidePaddingDp: Int,
     onHome: Boolean,
     menuExpanded: Boolean,
     menuOffset: DpOffset,
@@ -1844,7 +1849,7 @@ private fun FolderListRow(
             modifier = Modifier
                 .fillMaxWidth()
                 .recordTouchPosition(touchPosition)
-                .padding(horizontal = 20.dp)
+                .padding(horizontal = (sidePaddingDp - 8).coerceAtLeast(0).dp)
                 .background(
                     color = if (pressed) contentColor.copy(alpha = 0.15f) else Color.Transparent,
                     shape = RoundedCornerShape(18.dp),

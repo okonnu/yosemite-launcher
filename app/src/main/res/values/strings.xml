@@ -1,6 +1,6 @@
 <resources>
-    <string name="app_name">Victoria Launcher</string>
-    <string name="accessibility_description">Lets the swipe-down gesture open the notification shade. Victoria Launcher does not read or act on screen content.</string>
+    <string name="app_name">Yosemite</string>
+    <string name="accessibility_description">Lets the swipe-down gesture open the notification shade. Yosemite does not read or act on screen content.</string>
 
     <!-- Shared actions -->
     <string name="action_back">Back</string>
@@ -15,7 +15,7 @@
     <string name="action_edit_icon_and_name">Edit icon &amp; name</string>
     <string name="action_move_to_folder">Move to folder…</string>
     <string name="action_change_icon">Change icon…</string>
-    <string name="action_open_settings">Victoria Launcher settings</string>
+    <string name="action_open_settings">Yosemite settings</string>
     <string name="action_remove_shortcut">Remove shortcut</string>
 
     <!-- Home screen -->
@@ -64,8 +64,8 @@
     <string name="applist_search">Search apps</string>
 
     <!-- Toasts -->
-    <string name="toast_enable_accessibility_shade">Enable Victoria Launcher in Settings → Accessibility to open notifications</string>
-    <string name="toast_enable_accessibility_lock">Enable Victoria Launcher in Settings → Accessibility to lock the screen</string>
+    <string name="toast_enable_accessibility_shade">Enable Yosemite in Settings → Accessibility to open notifications</string>
+    <string name="toast_enable_accessibility_lock">Enable Yosemite in Settings → Accessibility to lock the screen</string>
 
     <!-- Settings -->
     <string name="settings_title">Victoria settings</string>
@@ -150,7 +150,7 @@
     <string name="settings_ripple_reset">Reset ripple to defaults</string>
     <string name="settings_double_tap_lock">Double-tap to lock screen</string>
     <string name="settings_double_tap_lock_detail">Tap the A-Z strip twice</string>
-    <string name="settings_lock_needs_accessibility">Needs Victoria Launcher enabled under Accessibility. If that switch is greyed out, open App info and allow restricted settings from the ⋮ menu first.</string>
+    <string name="settings_lock_needs_accessibility">Needs Yosemite enabled under Accessibility. If that switch is greyed out, open App info and allow restricted settings from the ⋮ menu first.</string>
     <string name="settings_az_visibility">Show A-Z on the home screen</string>
     <string name="settings_az_clear_widgets">Keep the letters clear of widgets</string>
     <string name="settings_az_clear_widgets_detail">The A-Z strip\'s automatic range stays between the widgets above and below your favorites</string>
@@ -195,7 +195,7 @@
     <string name="settings_icon_side">Icon side</string>
     <string name="settings_shade_gesture">Swipe down for notifications</string>
     <string name="settings_shade_ready">Ready — pull down on the home screen</string>
-    <string name="settings_shade_not_ready">Pull down on the home screen. If nothing happens, enable Victoria Launcher under Accessibility — and if that switch is greyed out, allow restricted settings from App info first.</string>
+    <string name="settings_shade_not_ready">Pull down on the home screen. If nothing happens, enable Yosemite under Accessibility — and if that switch is greyed out, allow restricted settings from App info first.</string>
     <string name="settings_enable">Enable</string>
     <string name="settings_app_info">App info</string>
     <string name="settings_now_playing_show">Show Now Playing widget</string>
@@ -229,7 +229,7 @@
     <string name="settings_text_shadow">Shadow behind text</string>
     <string name="settings_text_shadow_detail">Helps app names stand out over a busy wallpaper. Applied only behind light text, where it adds contrast rather than muddying it</string>
     <string name="settings_default_launcher">Default launcher</string>
-    <string name="settings_default_launcher_yes">Victoria Launcher</string>
+    <string name="settings_default_launcher_yes">Yosemite</string>
     <string name="settings_default_launcher_no">Not set — tap to choose</string>
     <string name="settings_frequent_excluded">Kept out of Most used</string>
     <string name="settings_frequent_excluded_none">No apps kept out</string>

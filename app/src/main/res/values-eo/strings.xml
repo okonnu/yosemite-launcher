@@ -1,6 +1,6 @@
 <resources>
-    <string name="app_name">Victoria Launcher</string>
-    <string name="accessibility_description">Permesas al la malsuprenŝova gesto malfermi la sciigan ombron. Victoria Launcher ne legas aŭ agas laŭ la ekrana enhavo.</string>
+    <string name="app_name">Yosemite</string>
+    <string name="accessibility_description">Permesas al la malsuprenŝova gesto malfermi la sciigan ombron. Yosemite ne legas aŭ agas laŭ la ekrana enhavo.</string>
 
     <!-- Shared actions -->
     <string name="action_back">Reen</string>
@@ -15,7 +15,7 @@
     <string name="action_edit_icon_and_name">Redakti ikonon kaj nomon</string>
     <string name="action_move_to_folder">Movi al dosierujo...</string>
     <string name="action_change_icon">Ŝanĝi ikonon...</string>
-    <string name="action_open_settings">Agordoj de Victoria Launcher</string>
+    <string name="action_open_settings">Agordoj de Yosemite</string>
     <string name="action_remove_shortcut">Forigi ŝparvojon</string>
 
     <!-- Home screen -->
@@ -64,8 +64,8 @@
     <string name="applist_search">Serĉi aplikaĵojn</string>
 
     <!-- Toasts -->
-    <string name="toast_enable_accessibility_shade">Ebligi Victoria Launcher en Agordoj → Alirebleco por malfermi sciigojn</string>
-    <string name="toast_enable_accessibility_lock">Ebligi Victoria Launcher en Agordoj → Alirebleco por ŝlosi la ekranon</string>
+    <string name="toast_enable_accessibility_shade">Ebligi Yosemite en Agordoj → Alirebleco por malfermi sciigojn</string>
+    <string name="toast_enable_accessibility_lock">Ebligi Yosemite en Agordoj → Alirebleco por ŝlosi la ekranon</string>
 
     <!-- Settings -->
     <string name="settings_title">Agordoj de Victoria</string>
@@ -149,7 +149,7 @@
     <string name="settings_ripple_reset">Restarigi ondeton al defaŭltoj</string>
     <string name="settings_double_tap_lock">Duobla frapeto por ŝlosi ekranon</string>
     <string name="settings_double_tap_lock_detail">Frapeti la A-Z strion dufoje</string>
-    <string name="settings_lock_needs_accessibility">Bezonas ke Victoria Launcher estu ebligita sub Alirebleco. Se tiu ŝaltilo estas griza, unue malfermu Aplikaĵajn informojn kaj permesu limigitajn agordojn el la ⋮ menuo.</string>
+    <string name="settings_lock_needs_accessibility">Bezonas ke Yosemite estu ebligita sub Alirebleco. Se tiu ŝaltilo estas griza, unue malfermu Aplikaĵajn informojn kaj permesu limigitajn agordojn el la ⋮ menuo.</string>
     <string name="settings_az_visibility">Montri A-Z sur la hejma ekrano</string>
     <string name="settings_az_clear_widgets">Teni la literojn for de fenestraĵoj</string>
     <string name="settings_az_clear_widgets_detail">La aŭtomata amplekso de la A-Z-strio restas inter la fenestraĵoj super kaj sub viaj ŝatataj</string>
@@ -194,7 +194,7 @@
     <string name="settings_icon_side">Flanko de ikono</string>
     <string name="settings_shade_gesture">Ŝovi malsupren por sciigoj</string>
     <string name="settings_shade_ready">Preta — tiru malsupren sur la hejma ekrano</string>
-    <string name="settings_shade_not_ready">Tiru malsupren sur la hejma ekrano. Se nenio okazas, ebligu Victoria Launcher sub Alirebleco — kaj se tiu ŝaltilo estas griza, unue permesu limigitajn agordojn el Aplikaĵaj informoj.</string>
+    <string name="settings_shade_not_ready">Tiru malsupren sur la hejma ekrano. Se nenio okazas, ebligu Yosemite sub Alirebleco — kaj se tiu ŝaltilo estas griza, unue permesu limigitajn agordojn el Aplikaĵaj informoj.</string>
     <string name="settings_enable">Ebligi</string>
     <string name="settings_app_info">Aplikaĵaj informoj</string>
     <string name="settings_now_playing_show">Montri fenestraĵon \"Nun ludata\"</string>
@@ -228,7 +228,7 @@
     <string name="settings_text_shadow">Ombro malantaŭ teksto</string>
     <string name="settings_text_shadow_detail">Helpas aplikaĵnomojn elstari super okupata ekranfono. Aplikita nur malantaŭ hela teksto, kie ĝi aldonas kontraston anstataŭ malklarigi ĝin</string>
     <string name="settings_default_launcher">Defaŭlta lanĉilo</string>
-    <string name="settings_default_launcher_yes">Victoria Launcher</string>
+    <string name="settings_default_launcher_yes">Yosemite</string>
     <string name="settings_default_launcher_no">Ne agordita — frapeti por elekti</string>
     <string name="settings_frequent_excluded">Ekskluditaj el Plej uzataj</string>
     <string name="settings_frequent_excluded_none">Neniuj aplikaĵoj ekskluditaj</string>
