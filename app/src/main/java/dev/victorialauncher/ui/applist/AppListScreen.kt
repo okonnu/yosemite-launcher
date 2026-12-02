@@ -258,6 +258,8 @@ fun AppListScreen(
     onDismiss: () -> Unit,
     contentColor: Color,
     showAlphabet: Boolean,
+    showSearchSlot: Boolean,
+    onSearchSlot: () -> Unit,
     edgeSide: EdgeSide,
     scrubStyle: ScrubStyle,
     scrubBubbleShape: ScrubBubbleShape,
@@ -296,6 +298,7 @@ fun AppListScreen(
     /** Whether a query matching nothing offers the words to the browser. */
     webSearchFallback: Boolean,
     onWebSearch: (String) -> Unit,
+    onPlayStoreSearch: (String) -> Unit,
     /** Whether the last letters can reach the same line as the first. */
     lastLetterToLine: Boolean,
     searchEnabled: Boolean,
@@ -363,6 +366,12 @@ fun AppListScreen(
                     minOf(searchRank(displayName(it), it.componentName.packageName, term), byNickname)
                 }
         }
+    }
+    fun submitSearch() {
+        val term = query.trim()
+        if (term.isEmpty()) return
+        val first = displayModel.rows.filterIsInstance<AppListRow.Entry>().firstOrNull()
+        if (first != null) onLaunch(first.app) else onPlayStoreSearch(term)
     }
     // Animated rather than switched, so an end does not snap from crisp to faded the moment
     // the first pixel scrolls past it.
@@ -1217,12 +1226,7 @@ fun AppListScreen(
                 edgeSide = edgeSide,
                 showAlphabet = showAlphabet,
                 stripInset = stripInset,
-                onGo = {
-                    displayModel.rows
-                        .filterIsInstance<AppListRow.Entry>()
-                        .firstOrNull()
-                        ?.let { onLaunch(it.app) }
-                },
+                onSubmit = { submitSearch() },
                 modifier = Modifier
                     .onSizeChanged { searchHeightPx = it.height }
                     .focusRequester(searchFocus),
@@ -1304,6 +1308,26 @@ fun AppListScreen(
                 )
             },
         ) {
+            if (searching && displayModel.rows.isEmpty()) {
+                item(key = "playstore") {
+                    val term = query.trim()
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { onPlayStoreSearch(term) }
+                            .padding(horizontal = sidePaddingDp.dp, vertical = 16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(Icons.Filled.Search, contentDescription = null, tint = contentColor)
+                        Spacer(Modifier.width(16.dp))
+                        Text(
+                            stringResource(R.string.applist_search_play_store, term),
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = contentColor,
+                        )
+                    }
+                }
+            }
             if (searching && webSearchFallback && displayModel.rows.isEmpty()) {
                 item(key = "websearch") {
                     val term = query.trim()
@@ -1464,12 +1488,7 @@ fun AppListScreen(
                 edgeSide = edgeSide,
                 showAlphabet = showAlphabet,
                 stripInset = stripInset,
-                onGo = {
-                    displayModel.rows
-                        .filterIsInstance<AppListRow.Entry>()
-                        .firstOrNull()
-                        ?.let { onLaunch(it.app) }
-                },
+                onSubmit = { submitSearch() },
                 atBottom = true,
                 modifier = Modifier.focusRequester(searchFocus),
             )
@@ -1487,6 +1506,8 @@ fun AppListScreen(
                 ripple = rippleParams,
                 reach = scrubReach,
                 shiftPx = shiftPx,
+                showSearch = showSearchSlot,
+                onSearch = onSearchSlot,
                 modifier = Modifier
                     .align(
                         if (activeSide == EdgeSide.LEFT) Alignment.CenterStart else Alignment.CenterEnd
@@ -1930,7 +1951,7 @@ private fun SearchField(
     edgeSide: EdgeSide,
     showAlphabet: Boolean,
     stripInset: Dp,
-    onGo: () -> Unit,
+    onSubmit: () -> Unit,
     atBottom: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
@@ -1938,10 +1959,9 @@ private fun SearchField(
         value = query,
         onValueChange = onQueryChange,
         singleLine = true,
-        // The key is already there and already means this; asking is the long way round to the
-        // one app you have just finished spelling. Nothing happens when nothing matched.
-        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Go),
-        keyboardActions = KeyboardActions(onGo = { onGo() }),
+        // The keyboard key launches the first matching app, or offers the typed name to Play.
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+        keyboardActions = KeyboardActions(onSearch = { onSubmit() }),
         placeholder = { Text(stringResource(R.string.applist_search), color = contentColor.copy(alpha = 0.6f)) },
         leadingIcon = {
             Icon(Icons.Filled.Search, contentDescription = null, tint = contentColor.copy(alpha = 0.7f))

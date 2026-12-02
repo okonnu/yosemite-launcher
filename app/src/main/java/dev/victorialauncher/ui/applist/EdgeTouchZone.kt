@@ -104,6 +104,9 @@ fun EdgeTouchZone(
     onDismiss: () -> Unit,
     /** Null when double-tap-to-lock is off, so a second tap is simply another tap. */
     onDoubleTap: (() -> Unit)?,
+    /** Opens the search field when the finger lifts on the slot after the last letter. */
+    showSearch: Boolean = false,
+    onSearch: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val view = LocalView.current
@@ -114,6 +117,7 @@ fun EdgeTouchZone(
     // this frame's callbacks.
     val currentDoubleTap by rememberUpdatedState(onDoubleTap)
     val currentDismiss by rememberUpdatedState(onDismiss)
+    val currentSearch by rememberUpdatedState(onSearch)
     val currentListOpen by rememberUpdatedState(listOpen)
     val currentWidgets by rememberUpdatedState(widgets)
     // Touches arrive in the zone's own coordinates and the widgets are placed in the window's.
@@ -140,7 +144,7 @@ fun EdgeTouchZone(
                 }
             )
             .onGloballyPositioned { zoneCoordinates[0] = it }
-            .pointerInput(letters, band, hapticsEnabled, fromLeft, bandOnly, followPastEnds, releaseToLaunch) {
+            .pointerInput(letters, band, hapticsEnabled, fromLeft, bandOnly, followPastEnds, releaseToLaunch, showSearch) {
                 awaitEachGesture {
                     val down = awaitFirstDown(requireUnconsumed = false)
                     down.consume()
@@ -204,6 +208,7 @@ fun EdgeTouchZone(
                     onOpen()
 
                     var lastIndex = -1
+                    var searchSelected = false
                     // The edge strip runs the height of the screen while the letters occupy
                     // only a band of it. Clamping a touch above the band onto A yanked the
                     // list to A from somewhere A visibly is not — so nothing is picked until
@@ -223,7 +228,11 @@ fun EdgeTouchZone(
                     var lastStripY = down.position.y
                     var fingerY = down.position.y
                     val zoneTopPx = if (bandOnly) band.topPx else 0f
-                    val letterHeight = if (letters.isEmpty()) 0f else band.heightPx / letters.size
+                    val searchHeight = ScrubberGeometry.searchSlotHeight(
+                        band.heightPx, ScrubberGeometry.SEARCH_SLOT_HEIGHT_DP * density, showSearch,
+                    )
+                    val letterBandHeight = band.heightPx - searchHeight
+                    val letterHeight = if (letters.isEmpty()) 0f else letterBandHeight / letters.size
                     val overshoot = (letterHeight * OFF_STRIP_DISMISS_LETTERS)
                         .coerceIn(OFF_STRIP_DISMISS_MIN_DP * density, OFF_STRIP_DISMISS_MAX_DP * density)
                     fun report(x: Float, localY: Float) {
@@ -296,9 +305,13 @@ fun EdgeTouchZone(
                         val onStrip = y - shiftPx
                         // Being pushed past the last letter is asking for the end of the list.
                         val atEnd = followPastEnds && shiftPx > 0f && onStrip >= band.bottomPx - 0.5f
+                        val onSearchSlot = enteredBand && !atEnd && ScrubberGeometry.isOnSearchSlot(
+                            onStrip, band, ScrubberGeometry.SEARCH_SLOT_HEIGHT_DP * density, showSearch,
+                        )
                         // Same geometry the visible strip uses, so the letter under the
                         // fingertip is the one that swells.
-                        val index = ScrubberGeometry.indexForY(onStrip, band.topPx, band.heightPx, letters.size)
+                        val index = if (onSearchSlot) letters.size else
+                            ScrubberGeometry.indexForY(onStrip, band.topPx, letterBandHeight, letters.size)
                         if (enteredBand && index != lastIndex) {
                             lastIndex = index
                             HapticUtil.tick(view, hapticsEnabled)
@@ -318,9 +331,11 @@ fun EdgeTouchZone(
                             // something other than what it did a moment ago.
                             HapticUtil.tick(view, hapticsEnabled)
                         }
+                        searchSelected = onSearchSlot && !armedToClose
+                        if (searchSelected) state.holdScroll(false)
                         // No letter while the list is on its way out: placing it at A as
                         // you leave is work nobody asked for and nobody sees.
-                        val shownLetter = if (enteredBand && !armedToClose) letters.getOrNull(index) else null
+                        val shownLetter = if (enteredBand && !armedToClose && !searchSelected) letters.getOrNull(index) else null
                         if (shownLetter != null) {
                             lastLetter = shownLetter
                             lastStripY = y
@@ -413,6 +428,12 @@ fun EdgeTouchZone(
                     // without the finger coming up in between.
                     if (armedToClose) {
                         currentDismiss()
+                        return@awaitEachGesture
+                    }
+
+                    if (searchSelected) {
+                        state.lastTapUptimeMs = 0L
+                        currentSearch()
                         return@awaitEachGesture
                     }
 

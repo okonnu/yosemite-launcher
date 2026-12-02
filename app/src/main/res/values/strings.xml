@@ -62,6 +62,8 @@
     <string name="applist_band_bottom">Bottom of the A-Z strip</string>
 
     <string name="applist_search">Search apps</string>
+    <string name="applist_search_play_store">Search Play Store for \"%1$s\"</string>
+    <string name="applist_play_store_unavailable">Could not open Play Store or a browser</string>
 
     <!-- Toasts -->
     <string name="toast_enable_accessibility_shade">Enable Yosemite in Settings → Accessibility to open notifications</string>

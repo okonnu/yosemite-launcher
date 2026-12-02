@@ -294,6 +294,7 @@ fun HomeRoute(
         }
     }
     val searchModel = hiddenSearchModel ?: listModel
+    val showSearchSlot = settings.showAlphabet && settings.iconColors == null
 
     var appListVisible by remember { mutableStateOf(false) }
     var cornerButtonBounds by remember { mutableStateOf<androidx.compose.ui.geometry.Rect?>(null) }
@@ -309,7 +310,8 @@ fun HomeRoute(
     val minBandHeightPx = with(LocalDensity.current) {
         // The color strip has many more steps than the alphabet has letters, and a step of it
         // only needs to be big enough to slide through, not to read.
-        (listModel.letters.size * (if (settings.iconColors != null) MIN_COLOR_STEP_HEIGHT else MIN_LETTER_HEIGHT).toPx())
+        listModel.letters.size * (if (settings.iconColors != null) MIN_COLOR_STEP_HEIGHT else MIN_LETTER_HEIGHT).toPx() +
+            if (showSearchSlot) ScrubberGeometry.SEARCH_SLOT_HEIGHT_DP.dp.toPx() else 0f
     }
     var homeEditMode by remember { mutableStateOf(false) }
     var folderPickerFor by remember { mutableStateOf<AppInfo?>(null) }
@@ -417,6 +419,8 @@ fun HomeRoute(
     // Hoisted so closing the list clears it; the overlay stays composed while hidden, so a
     // query left behind would still be filtering the next time it opened.
     var appListQuery by remember { mutableStateOf("") }
+    // The index search is available even when the persistent search-bar setting is off.
+    var searchFromIndex by remember { mutableStateOf(false) }
     // Bumped to ask the list for the cursor, for the openings that are a search rather than
     // a look — the corner button set to it. A count because the same request can come twice.
     var searchFocusTick by remember { mutableIntStateOf(0) }
@@ -440,12 +444,21 @@ fun HomeRoute(
 
     fun closeAppList(snap: Boolean = false) {
         appListQuery = ""
+        searchFromIndex = false
         scope.launch { openAnim.snapTo(0f) }
         launchClose?.cancel()
         launchClose = null
         snapHome = snap
         appListVisible = false
         scrub.cancel()
+    }
+
+    fun openSearchFromIndex() {
+        searchFromIndex = true
+        appListVisible = true
+        appListQuery = ""
+        scope.launch { openAnim.snapTo(openDistancePx) }
+        searchFocusTick++
     }
 
     // Closing the overlay the moment an app is launched puts the home screen on screen for
@@ -720,13 +733,7 @@ fun HomeRoute(
                     }
                 },
                 onOpenCornerSearch = {
-                    appListVisible = true
-                    appListQuery = ""
-                    // Opened the whole way, as tapping the edge does. Marking it visible is
-                    // not opening it: the list is drawn against this, so without it the
-                    // button produced the half-faded list of a swipe abandoned part way.
-                    scope.launch { openAnim.snapTo(openDistancePx) }
-                    searchFocusTick++
+                    openSearchFromIndex()
                 },
                 onCornerButtonBounds = { cornerButtonBounds = it },
                 favoritesReorderable = settings.favoritesSource == FavoritesSource.MANUAL,
@@ -1006,6 +1013,8 @@ fun HomeRoute(
                 onDismiss = { closeAppList() },
                 contentColor = settings.contentColor,
                 showAlphabet = settings.showAlphabet,
+                showSearchSlot = showSearchSlot,
+                onSearchSlot = { openSearchFromIndex() },
                 edgeSide = settings.edgeSide,
                 scrubStyle = settings.scrubStyle,
                 scrubBubbleShape = settings.scrubBubbleShape,
@@ -1033,9 +1042,25 @@ fun HomeRoute(
                     runCatching { context.startActivity(intent) }
                     closeAppList()
                 },
+                onPlayStoreSearch = { term ->
+                    val query = term.trim()
+                    if (query.isNotEmpty()) {
+                        val uri = Uri.parse("https://play.google.com/store/search").buildUpon()
+                            .appendQueryParameter("q", query)
+                            .appendQueryParameter("c", "apps")
+                            .build()
+                        val store = Intent(Intent.ACTION_VIEW, uri)
+                            .setPackage("com.android.vending")
+                        val opened = runCatching { context.startActivity(store) }
+                            .recoverCatching { context.startActivity(Intent(Intent.ACTION_VIEW, uri)) }
+                            .isSuccess
+                        if (opened) closeAppList()
+                        else Toast.makeText(context, R.string.applist_play_store_unavailable, Toast.LENGTH_SHORT).show()
+                    }
+                },
                 lastLetterToLine = lastLetterToLine,
-                searchEnabled = settings.appListSearch,
-                searchAtBottom = settings.appListSearchBottom,
+                searchEnabled = settings.appListSearch || searchFromIndex,
+                searchAtBottom = settings.appListSearchBottom || searchFromIndex,
                 sectionTopPercent = settings.sectionTopPercent,
                 listState = appListState,
                 // Distance still to travel, which is exactly what the collapse transform
@@ -1069,6 +1094,8 @@ fun HomeRoute(
                 side = scrub.side,
                 style = settings.scrubStyle,
                 ripple = settings.rippleParams,
+                showSearch = showSearchSlot,
+                onSearch = { openSearchFromIndex() },
                 modifier = Modifier.align(
                     if (scrub.side == EdgeSide.LEFT) Alignment.CenterStart else Alignment.CenterEnd
                 ),
@@ -1210,6 +1237,8 @@ fun HomeRoute(
                         scope.launch { openAnim.snapTo(openDistancePx) }
                     },
                     onDoubleTap = if (settings.doubleTapToLock) ({ lockOrExplain() }) else null,
+                    showSearch = showSearchSlot,
+                    onSearch = { openSearchFromIndex() },
                     // Aligned to the top when it is confined, because the offset that puts it
                     // against the band is measured from there. Centred, it would be placed by
                     // half the leftover height and then pushed down again by the whole of the

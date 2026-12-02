@@ -93,4 +93,26 @@ class ScrubberGeometryTest {
         )
         assertEquals(850f, band.topPx, 0.01f)
     }
+
+    @Test
+    fun `search takes its own target after the last letter`() {
+        val band = ScrubBand(topPx = 100f, heightPx = 440f)
+        val searchHeight = ScrubberGeometry.searchSlotHeight(band.heightPx, 44f, enabled = true)
+        val letterBandHeight = band.heightPx - searchHeight
+
+        assertEquals(44f, searchHeight, 0.01f)
+        assertEquals(25, ScrubberGeometry.indexForY(495f, band.topPx, letterBandHeight, 26))
+        assertTrue(!ScrubberGeometry.isOnSearchSlot(495f, band, 44f, enabled = true))
+        assertTrue(ScrubberGeometry.isOnSearchSlot(496f, band, 44f, enabled = true))
+        assertTrue(ScrubberGeometry.isOnSearchSlot(540f, band, 44f, enabled = true))
+        assertTrue(!ScrubberGeometry.isOnSearchSlot(541f, band, 44f, enabled = true))
+    }
+
+    @Test
+    fun `custom short band keeps room for letters and can disable search`() {
+        val band = ScrubBand(topPx = 0f, heightPx = 80f)
+        assertEquals(20f, ScrubberGeometry.searchSlotHeight(band.heightPx, 44f, enabled = true), 0.01f)
+        assertEquals(0f, ScrubberGeometry.searchSlotHeight(band.heightPx, 44f, enabled = false), 0.01f)
+        assertTrue(!ScrubberGeometry.isOnSearchSlot(75f, band, 44f, enabled = false))
+    }
 }
