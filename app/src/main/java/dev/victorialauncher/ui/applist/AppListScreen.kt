@@ -11,7 +11,6 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.LocalOverscrollConfiguration
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -1400,7 +1399,6 @@ fun AppListScreen(
                 SearchEndRow(
                     contentColor = contentColor,
                     alignment = alignment,
-                    iconSizeDp = iconSizeDp,
                     labelSizeSp = labelSizeSp,
                     sidePaddingDp = sidePaddingDp,
                     onClick = onOpenSearch,
@@ -1952,48 +1950,52 @@ private fun FolderListRow(
     }
 }
 
-/** The search bar seen while browsing the end of the alphabet. */
+/** A search shortcut styled like the Yosemite settings row beneath it. */
 @Composable
 private fun SearchEndRow(
     contentColor: Color,
     alignment: HomeAlignment,
-    iconSizeDp: Int,
     labelSizeSp: Int,
     sidePaddingDp: Int,
     onClick: () -> Unit,
 ) {
     val label = stringResource(R.string.applist_search)
-    Box(
+    Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = sidePaddingDp.dp, vertical = 6.dp),
-        contentAlignment = when (alignment) {
-            HomeAlignment.LEFT -> Alignment.CenterStart
-            HomeAlignment.CENTER -> Alignment.Center
-            HomeAlignment.RIGHT -> Alignment.CenterEnd
+            .clickable(onClickLabel = label, role = Role.Button, onClick = onClick)
+            .heightIn(min = MIN_ROW_HEIGHT)
+            .padding(horizontal = sidePaddingDp.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = when (alignment) {
+            HomeAlignment.LEFT -> Arrangement.Start
+            HomeAlignment.CENTER -> Arrangement.Center
+            HomeAlignment.RIGHT -> Arrangement.End
         },
     ) {
-        Row(
-            modifier = Modifier
-                .widthIn(min = 176.dp)
-                .background(contentColor.copy(alpha = 0.08f), RoundedCornerShape(16.dp))
-                .border(1.dp, contentColor.copy(alpha = 0.24f), RoundedCornerShape(16.dp))
-                .clickable(onClickLabel = label, role = Role.Button, onClick = onClick)
-                .heightIn(min = 48.dp)
-                .padding(end = 14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Box(Modifier.size(iconSizeDp.dp), contentAlignment = Alignment.Center) {
-                Icon(
-                    Icons.Filled.Search,
-                    contentDescription = null,
-                    modifier = Modifier.size(minOf(iconSizeDp, 20).dp),
-                    tint = contentColor.copy(alpha = 0.8f),
-                )
-            }
+        if (alignment == HomeAlignment.RIGHT) {
+            Text(label, color = contentColor.copy(alpha = 0.8f), fontSize = labelSizeSp.sp)
             Spacer(Modifier.width(16.dp))
-            Text(label, color = contentColor.copy(alpha = 0.85f), fontSize = labelSizeSp.sp)
+            SearchRowIcon(contentColor)
+        } else {
+            SearchRowIcon(contentColor)
+            Spacer(Modifier.width(16.dp))
+            Text(label, color = contentColor.copy(alpha = 0.8f), fontSize = labelSizeSp.sp)
         }
+    }
+}
+
+@Composable
+private fun SearchRowIcon(contentColor: Color) {
+    // The search glyph occupies less of its vector box than the settings gear. Keep the same
+    // 24dp column and scale the drawing slightly so the two icons look the same size.
+    Box(Modifier.size(24.dp), contentAlignment = Alignment.Center) {
+        Icon(
+            Icons.Filled.Search,
+            contentDescription = null,
+            modifier = Modifier.size(27.dp),
+            tint = contentColor.copy(alpha = 0.8f),
+        )
     }
 }
 
