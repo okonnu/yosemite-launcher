@@ -20,7 +20,9 @@ Victoria Launcher 0.98.0 uses a fixed left inset for app list rows. On my phone,
 
 With Arcticons selected, Yosemite renders its line icons slightly thicker for better visibility. If an app changes its launcher activity name, Yosemite can still use the pack icon when all entries for that app point to one drawing. This restores the Quick Share icon on my phone. Other apps with no icon in the pack still need a custom icon or a new Arcticons contribution.
 
-The A-Z strip now ends with a search button. It opens the app list search and keyboard without changing the saved search-bar setting. A search with no matching app in the list offers a Play Store search for the typed name; the keyboard search key opens that result too. If Play Store is unavailable, Yosemite opens the same search in a browser.
+The app list ends with a search bar immediately after the last app and before the Yosemite settings shortcut. Tapping it opens the keyboard without changing the saved search-bar setting. Search lists matching installed apps and also offers a Play Store search for the typed name, even when only a few local apps match. If Play Store is unavailable, Yosemite opens the same search in a browser.
+
+![Search after the final app on my phone](docs/screenshots/search.png)
 
 ![Quick Share icon in the app list](docs/screenshots/quick-share.png)
 

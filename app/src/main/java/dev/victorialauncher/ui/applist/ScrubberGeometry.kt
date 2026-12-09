@@ -12,16 +12,6 @@ object ScrubberGeometry {
     const val FALLBACK_TOP_FRACTION = 0.35f
     const val FALLBACK_HEIGHT_FRACTION = 0.5f
 
-    /** The search target has more vertical room than a single letter. */
-    const val SEARCH_SLOT_HEIGHT_DP = 44f
-
-    fun searchSlotHeight(bandHeightPx: Float, preferredPx: Float, enabled: Boolean): Float =
-        if (enabled) preferredPx.coerceAtMost(bandHeightPx / 4f).coerceAtLeast(0f) else 0f
-
-    fun isOnSearchSlot(y: Float, band: ScrubBand, preferredPx: Float, enabled: Boolean): Boolean =
-        enabled && y >= band.bottomPx - searchSlotHeight(band.heightPx, preferredPx, true) &&
-            y <= band.bottomPx
-
     fun indexForY(y: Float, topPx: Float, heightPx: Float, count: Int): Int {
         if (count <= 0 || heightPx <= 0f) return 0
         val idx = ((y - topPx) / (heightPx / count)).toInt()

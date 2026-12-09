@@ -2,17 +2,11 @@
 package dev.victorialauncher.ui.applist
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -31,12 +25,9 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import dev.victorialauncher.R
 import dev.victorialauncher.data.EdgeSide
 import dev.victorialauncher.data.RippleParams
 import dev.victorialauncher.data.ScrubStyle
@@ -144,27 +135,20 @@ fun EdgeScrubber(
     reach: Float = 1f,
     /** How far a finger run off an end has pushed the column, read in the draw phase (#169). */
     shiftPx: () -> Float = { 0f },
-    showSearch: Boolean = false,
-    onSearch: () -> Unit = {},
 ) {
-    if (letters.isEmpty() && !showSearch) return
+    if (letters.isEmpty()) return
     val density = LocalDensity.current.density
-    val searchHeightPx = ScrubberGeometry.searchSlotHeight(
-        band.heightPx, ScrubberGeometry.SEARCH_SLOT_HEIGHT_DP * density, showSearch,
-    )
-    val letterHeightPx = band.heightPx - searchHeightPx
-    val spacingPx = if (letters.isEmpty()) searchHeightPx else letterHeightPx / letters.size
+    val spacingPx = band.heightPx / letters.size
     // Wide enough that a good stretch of the alphabet takes part in the curve.
     val sigmaPx = 2.6f * spacingPx
     val bellPx = BELL_AMPLITUDE_DP * reach * density
 
-    val centerYs = remember(letters.size, band.topPx, band.heightPx, showSearch, density) {
-        FloatArray(letters.size + if (showSearch) 1 else 0) { index ->
-            if (index == letters.size) band.bottomPx - searchHeightPx / 2f
-            else ScrubberGeometry.letterCenterY(index, band.topPx, letterHeightPx, letters.size)
+    val centerYs = remember(letters.size, band.topPx, band.heightPx) {
+        FloatArray(letters.size) {
+            ScrubberGeometry.letterCenterY(it, band.topPx, band.heightPx, letters.size)
         }
     }
-    val sim = remember(centerYs.size) { RippleString(centerYs.size) }
+    val sim = remember(letters.size) { RippleString(letters.size) }
     // The bulge is worked out against the column where it has been pushed to, so it stays on
     // the letter under the finger rather than where that letter started.
     val shiftState by rememberUpdatedState(shiftPx)
@@ -210,7 +194,7 @@ fun EdgeScrubber(
     }
 
     // Sorting by color: one continuous ribbon instead of a cell per step.
-    if (!showSearch && letters.all { scrubSwatch(it) != null }) {
+    if (letters.all { scrubSwatch(it) != null }) {
         ColorRibbon(
             swatches = remember(letters) { letters.map { scrubSwatch(it)!! } },
             centerYs = centerYs,
@@ -240,20 +224,14 @@ fun EdgeScrubber(
             .fillMaxHeight()
             .padding(horizontal = EDGE_INSET_DP.dp),
     ) {
-        centerYs.indices.forEach { index ->
-            val isSearch = index == letters.size
+        letters.forEachIndexed { index, c ->
             val centerY = centerYs[index]
 
             Box(
                 modifier = Modifier
                     .align(if (side == EdgeSide.LEFT) Alignment.TopStart else Alignment.TopEnd)
-                    .offset(x = if (isSearch) {
-                        if (side == EdgeSide.LEFT) (-12).dp else 12.dp
-                    } else 0.dp)
-                    .offset {
-                        IntOffset(0, (centerY - (if (isSearch) searchHeightPx else spacingPx) / 2f).roundToInt())
-                    }
-                    .width(if (isSearch) 44.dp else 20.dp)
+                    .offset { IntOffset(0, (centerY - spacingPx / 2f).roundToInt()) }
+                    .width(20.dp)
                     .graphicsLayer {
                         val outward: Float
                         val gain: Float
@@ -280,24 +258,7 @@ fun EdgeScrubber(
                     },
                 contentAlignment = Alignment.Center,
             ) {
-                if (isSearch) {
-                    Box(
-                        modifier = Modifier
-                            .width(44.dp)
-                            .height((searchHeightPx / density).dp)
-                            .clickable(role = Role.Button, onClickLabel = stringResource(R.string.applist_search), onClick = onSearch),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Icon(
-                            Icons.Filled.Search,
-                            contentDescription = stringResource(R.string.applist_search),
-                            tint = Color.White,
-                            modifier = Modifier.size(17.dp),
-                        )
-                    }
-                } else {
-                    Text(text = letters[index].toString(), fontSize = 13.sp, color = Color.White)
-                }
+                Text(text = c.toString(), fontSize = 13.sp, color = Color.White)
             }
         }
     }

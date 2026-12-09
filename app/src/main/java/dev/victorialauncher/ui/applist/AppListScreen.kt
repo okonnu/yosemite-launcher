@@ -11,6 +11,7 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.LocalOverscrollConfiguration
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -20,6 +21,7 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInRoot
@@ -258,8 +260,8 @@ fun AppListScreen(
     onDismiss: () -> Unit,
     contentColor: Color,
     showAlphabet: Boolean,
-    showSearchSlot: Boolean,
-    onSearchSlot: () -> Unit,
+    /** Opens search from the row immediately after the last app. */
+    onOpenSearch: () -> Unit,
     edgeSide: EdgeSide,
     scrubStyle: ScrubStyle,
     scrubBubbleShape: ScrubBubbleShape,
@@ -423,14 +425,14 @@ fun AppListScreen(
     // From the placement and not from the live letter: the letter is gone by the time a quick
     // tap has composed anything, and the list is placed by what was asked for, not by what is
     // still under a finger.
-    val scrubRowIndex = remember(displayModel, scrubPlacement, showSettingsRow) {
+    val scrubRowIndex = remember(displayModel, scrubPlacement, showSettingsRow, searchEnabled) {
         val letter = scrubPlacement?.letter ?: return@remember -1
         // Pushed past the last letter: whatever follows the alphabet, or the settings row when
         // nothing does (#169). With neither, the list just stays at the last letter.
         if (scrubPlacement.atEnd) {
             return@remember when {
                 displayModel.tailStart < displayModel.rows.size -> displayModel.tailStart
-                showSettingsRow -> displayModel.rows.size
+                showSettingsRow || !searchEnabled -> displayModel.rows.size
                 else -> -1
             }
         }
@@ -1308,51 +1310,6 @@ fun AppListScreen(
                 )
             },
         ) {
-            if (searching && displayModel.rows.isEmpty()) {
-                item(key = "playstore") {
-                    val term = query.trim()
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { onPlayStoreSearch(term) }
-                            .padding(horizontal = sidePaddingDp.dp, vertical = 16.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Icon(Icons.Filled.Search, contentDescription = null, tint = contentColor)
-                        Spacer(Modifier.width(16.dp))
-                        Text(
-                            stringResource(R.string.applist_search_play_store, term),
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = contentColor,
-                        )
-                    }
-                }
-            }
-            if (searching && webSearchFallback && displayModel.rows.isEmpty()) {
-                item(key = "websearch") {
-                    val term = query.trim()
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { onWebSearch(term) }
-                            .padding(horizontal = sidePaddingDp.dp, vertical = 16.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Icon(
-                            Icons.Filled.Search,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurface,
-                        )
-                        Spacer(Modifier.width(16.dp))
-                        Text(
-                            stringResource(R.string.applist_search_web, term),
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = MaterialTheme.colorScheme.onSurface,
-                        )
-                    }
-                }
-            }
-
             itemsIndexed(
                 items = displayModel.rows,
                 // The section is part of the key because the same app legitimately appears
@@ -1437,12 +1394,68 @@ fun AppListScreen(
                 }
             }
 
+            // At rest this is the final app-list control, so reaching Z also reaches search.
+            // Once tapped, the active field is pinned above the keyboard while results filter.
+            if (!searchEnabled) item(key = "search", contentType = "search") {
+                SearchEndRow(
+                    contentColor = contentColor,
+                    alignment = alignment,
+                    iconSizeDp = iconSizeDp,
+                    labelSizeSp = labelSizeSp,
+                    sidePaddingDp = sidePaddingDp,
+                    onClick = onOpenSearch,
+                )
+            }
+
+            // Keep Play Store available even when a few local matches are present. A partial
+            // name may match the wrong installed app, and the user can still search the store.
+            if (searching) item(key = "playstore", contentType = "search-result") {
+                val term = query.trim()
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { onPlayStoreSearch(term) }
+                        .heightIn(min = MIN_ROW_HEIGHT)
+                        .padding(horizontal = sidePaddingDp.dp, vertical = 16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(Icons.Filled.Search, contentDescription = null, tint = contentColor)
+                    Spacer(Modifier.width(16.dp))
+                    Text(
+                        stringResource(R.string.applist_search_play_store, term),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = contentColor,
+                    )
+                }
+            }
+            if (searching && webSearchFallback && displayModel.rows.isEmpty()) {
+                item(key = "websearch", contentType = "search-result") {
+                    val term = query.trim()
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { onWebSearch(term) }
+                            .heightIn(min = MIN_ROW_HEIGHT)
+                            .padding(horizontal = sidePaddingDp.dp, vertical = 16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(Icons.Filled.Search, contentDescription = null, tint = contentColor)
+                        Spacer(Modifier.width(16.dp))
+                        Text(
+                            stringResource(R.string.applist_search_web, term),
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = contentColor,
+                        )
+                    }
+                }
+            }
+
             // Settings shortcut, pinned after Z. Optional: it is the one row in a list of
             // apps that is not an app, and someone who knows the long press is there has no
             // use for it.
-            if (showSettingsRow) item(key = "settings", contentType = "settings") {
+            if (showSettingsRow && !searching) item(key = "settings", contentType = "settings") {
                 // Set apart from the apps above it: it is the one row here that is not one.
-                Spacer(Modifier.height(SETTINGS_ROW_GAP))
+                Spacer(Modifier.height(if (searchEnabled) SETTINGS_ROW_GAP else 8.dp))
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -1506,8 +1519,6 @@ fun AppListScreen(
                 ripple = rippleParams,
                 reach = scrubReach,
                 shiftPx = shiftPx,
-                showSearch = showSearchSlot,
-                onSearch = onSearchSlot,
                 modifier = Modifier
                     .align(
                         if (activeSide == EdgeSide.LEFT) Alignment.CenterStart else Alignment.CenterEnd
@@ -1941,7 +1952,52 @@ private fun FolderListRow(
     }
 }
 
-/** The app list's own search box, styled against the wallpaper rather than a surface. */
+/** The search bar seen while browsing the end of the alphabet. */
+@Composable
+private fun SearchEndRow(
+    contentColor: Color,
+    alignment: HomeAlignment,
+    iconSizeDp: Int,
+    labelSizeSp: Int,
+    sidePaddingDp: Int,
+    onClick: () -> Unit,
+) {
+    val label = stringResource(R.string.applist_search)
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = sidePaddingDp.dp, vertical = 6.dp),
+        contentAlignment = when (alignment) {
+            HomeAlignment.LEFT -> Alignment.CenterStart
+            HomeAlignment.CENTER -> Alignment.Center
+            HomeAlignment.RIGHT -> Alignment.CenterEnd
+        },
+    ) {
+        Row(
+            modifier = Modifier
+                .widthIn(min = 176.dp)
+                .background(contentColor.copy(alpha = 0.08f), RoundedCornerShape(16.dp))
+                .border(1.dp, contentColor.copy(alpha = 0.24f), RoundedCornerShape(16.dp))
+                .clickable(onClickLabel = label, role = Role.Button, onClick = onClick)
+                .heightIn(min = 48.dp)
+                .padding(end = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(Modifier.size(iconSizeDp.dp), contentAlignment = Alignment.Center) {
+                Icon(
+                    Icons.Filled.Search,
+                    contentDescription = null,
+                    modifier = Modifier.size(minOf(iconSizeDp, 20).dp),
+                    tint = contentColor.copy(alpha = 0.8f),
+                )
+            }
+            Spacer(Modifier.width(16.dp))
+            Text(label, color = contentColor.copy(alpha = 0.85f), fontSize = labelSizeSp.sp)
+        }
+    }
+}
+
+/** The app list's active search box, styled against the wallpaper rather than a surface. */
 @Composable
 private fun SearchField(
     query: String,

@@ -294,7 +294,6 @@ fun HomeRoute(
         }
     }
     val searchModel = hiddenSearchModel ?: listModel
-    val showSearchSlot = settings.showAlphabet && settings.iconColors == null
 
     var appListVisible by remember { mutableStateOf(false) }
     var cornerButtonBounds by remember { mutableStateOf<androidx.compose.ui.geometry.Rect?>(null) }
@@ -310,8 +309,7 @@ fun HomeRoute(
     val minBandHeightPx = with(LocalDensity.current) {
         // The color strip has many more steps than the alphabet has letters, and a step of it
         // only needs to be big enough to slide through, not to read.
-        listModel.letters.size * (if (settings.iconColors != null) MIN_COLOR_STEP_HEIGHT else MIN_LETTER_HEIGHT).toPx() +
-            if (showSearchSlot) ScrubberGeometry.SEARCH_SLOT_HEIGHT_DP.dp.toPx() else 0f
+        listModel.letters.size * (if (settings.iconColors != null) MIN_COLOR_STEP_HEIGHT else MIN_LETTER_HEIGHT).toPx()
     }
     var homeEditMode by remember { mutableStateOf(false) }
     var folderPickerFor by remember { mutableStateOf<AppInfo?>(null) }
@@ -419,7 +417,7 @@ fun HomeRoute(
     // Hoisted so closing the list clears it; the overlay stays composed while hidden, so a
     // query left behind would still be filtering the next time it opened.
     var appListQuery by remember { mutableStateOf("") }
-    // The index search is available even when the persistent search-bar setting is off.
+    // The end-of-list search is available even when the persistent search-bar setting is off.
     var searchFromIndex by remember { mutableStateOf(false) }
     // Bumped to ask the list for the cursor, for the openings that are a search rather than
     // a look — the corner button set to it. A count because the same request can come twice.
@@ -453,7 +451,7 @@ fun HomeRoute(
         scrub.cancel()
     }
 
-    fun openSearchFromIndex() {
+    fun openSearchFromList() {
         searchFromIndex = true
         appListVisible = true
         appListQuery = ""
@@ -733,7 +731,7 @@ fun HomeRoute(
                     }
                 },
                 onOpenCornerSearch = {
-                    openSearchFromIndex()
+                    openSearchFromList()
                 },
                 onCornerButtonBounds = { cornerButtonBounds = it },
                 favoritesReorderable = settings.favoritesSource == FavoritesSource.MANUAL,
@@ -1013,8 +1011,7 @@ fun HomeRoute(
                 onDismiss = { closeAppList() },
                 contentColor = settings.contentColor,
                 showAlphabet = settings.showAlphabet,
-                showSearchSlot = showSearchSlot,
-                onSearchSlot = { openSearchFromIndex() },
+                onOpenSearch = { openSearchFromList() },
                 edgeSide = settings.edgeSide,
                 scrubStyle = settings.scrubStyle,
                 scrubBubbleShape = settings.scrubBubbleShape,
@@ -1094,8 +1091,6 @@ fun HomeRoute(
                 side = scrub.side,
                 style = settings.scrubStyle,
                 ripple = settings.rippleParams,
-                showSearch = showSearchSlot,
-                onSearch = { openSearchFromIndex() },
                 modifier = Modifier.align(
                     if (scrub.side == EdgeSide.LEFT) Alignment.CenterStart else Alignment.CenterEnd
                 ),
@@ -1237,8 +1232,6 @@ fun HomeRoute(
                         scope.launch { openAnim.snapTo(openDistancePx) }
                     },
                     onDoubleTap = if (settings.doubleTapToLock) ({ lockOrExplain() }) else null,
-                    showSearch = showSearchSlot,
-                    onSearch = { openSearchFromIndex() },
                     // Aligned to the top when it is confined, because the offset that puts it
                     // against the band is measured from there. Centred, it would be placed by
                     // half the leftover height and then pushed down again by the whole of the
